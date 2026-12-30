@@ -1,10 +1,12 @@
-flask
-flask-socketio
-python-socketio
-python-engineio
-eventlet
-ultralytics
-opencv-python
-numpy
-torch
-lap
+--extra-index-url https://download.pytorch.org/whl/cpu
+Flask==3.0.3
+Flask-SocketIO==5.3.6
+python-socketio==5.11.2
+python-engineio==4.9.1
+eventlet==0.36.1
+ultralytics==8.2.103
+torch==2.4.1+cpu
+torchvision==0.19.1+cpu
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+lap==0.5.12

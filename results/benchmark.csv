@@ -1,0 +1,5 @@
+scenario,people,mean_instability,p95_instability,mean_state,high_or_critical_share
+calm_aligned,14,10.31,12.44,STABLE,0.0
+busy_aligned,22,25.14,29.54,STABLE,0.0
+disordered,22,41.89,49.05,ELEVATED,0.0
+dense_surge,30,55.64,64.76,HIGH,0.543

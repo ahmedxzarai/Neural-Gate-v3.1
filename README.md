@@ -1,344 +1,203 @@
-<p align="center">
-  <img src="https://img.icons8.com/nolan/128/artificial-intelligence.png" width="110"/>
-</p>
-
-<h1 align="center">🚨 NEURAL GATE v3.1</h1>
-<h3 align="center">Crowd Intelligence • Autonomous Threat Detection • Real-Time Behavioral Analytics</h3>
-
----
+<h1 align="center">🛡️ Neural Gate v4</h1>
+<h3 align="center">Crowd Motion Intelligence • YOLO Tracking • Transparent Instability Analytics</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/YOLOv8-Real--Time%20Inference-00F0FF?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Flask--SocketIO-Low%20Latency-black?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Docker-Production%20Ready-2496ED?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/YOLOv8-Person%20Tracking-00F0FF?style=for-the-badge" alt="YOLOv8"/>
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"/>
+  <img src="https://img.shields.io/badge/Flask--SocketIO-Live%20Dashboard-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask-SocketIO"/>
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-MIT-FFD700?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Status-Active%20Development-00C853?style=flat-square"/>
-</p>
-
-<div align="center">
-
-### ⚡ Next-Generation AI Surveillance Engine  
-*From Detection to Behavioral Intelligence*
-
-</div>
-
----
-
-## 🎬 Live Demo
-
-Demo preview coming soon.
-
-Run locally:
-
-http://localhost:5000
-
-
----
-
-# 🧠 Executive Overview
-
-**Neural Gate v3.1** is a real-time behavioral surveillance intelligence engine designed to detect, quantify, and anticipate abnormal crowd dynamics using multi-object tracking and mathematical risk modeling.
-
-Unlike traditional CCTV analytics that stop at detection, Neural Gate:
-
-- Interprets collective motion vectors  
-- Computes behavioral entropy  
-- Models escalation patterns  
-- Triggers autonomous evidence capture  
-
-It does not just detect objects.  
-It analyzes *emergent behavior*.
-
----
-
-## 🏗 System Architecture
-
-<p align="center">
-  <img src="assets/architecture.svg" width="100%">
+  <img src="https://img.shields.io/badge/Tests-14%20passing-2EA44F?style=flat-square" alt="Tests"/>
+  <img src="https://img.shields.io/badge/Health-%2Fhealth-2EA44F?style=flat-square" alt="Health endpoint"/>
+  <img src="https://img.shields.io/badge/Project%20Code-MIT-FFD700?style=flat-square" alt="MIT project code"/>
 </p>
 
 ---
 
-# ⚙ Core Intelligence Modules
+## 🧠 Executive Overview
 
-## 1️⃣ Multi-Object Vector Engine
+**Neural Gate v4** turns a webcam or demo video into a live crowd-motion
+instrument. YOLOv8 detects and tracks people; the analytics layer converts
+their trajectories into velocity, acceleration, directional coherence,
+density concentration, and one transparent **instability score**. When the
+score reaches HIGH, the system automatically records the annotated stream.
 
-- Bounding box tracking
-- Frame-to-frame displacement vectors
-- Acceleration modeling
-- Crowd centroid dynamics
-- Real-time state propagation
+Detection answers *where people are*. Neural Gate also asks *how the crowd is
+moving together*.
 
----
-
-## 2️⃣ Behavioral Calculus Engine
-
-| Metric | Intelligence Function |
-|--------|----------------------|
-| Velocity (v) | Mean displacement over Δt |
-| Acceleration (a) | Rate of vector change |
-| Density (ρ) | Spatial clustering intensity |
-| Coherence (C) | Directional alignment |
-| Panic Index (P) | Composite instability metric |
-
----
-
-# 📐 Mathematical Threat Modeling
-
-Panic Index formulation:
-
-$$P = \sum (a_{i} \cdot \rho_{i}) + S$$
-
-**Where:**
-* **$a_{i}$** = acceleration vectors
-* **$\rho_{i}$** = local density weight
-* **$S$** = spatial entropy (chaotic dispersion)  
-
-This enables detection of emergent instability rather than isolated anomalies.
+| Capability | Implementation |
+|---|---|
+| Person detection + tracking | YOLOv8 nano, persistent track IDs |
+| Motion | Frame-rate-aware velocity in px/s, acceleration in px/s² |
+| Collective direction | Flow coherence and directional disorder |
+| Concentration | Peak grid-cell density share |
+| Decision | One threshold table: STABLE / ELEVATED / HIGH / CRITICAL |
+| Response | Automatic incident recording at HIGH and CRITICAL |
+| Delivery | One shared stream for all dashboard clients, `/health` endpoint |
 
 ---
 
-# 🚨 Deterministic Threat Escalation
-### 🛡️ Threat Management Protocol
-The system transitions between operational states based on the calculated **Panic Index ($P$)**:
-<p align="center">
+## 📐 The Instability Score
+
+Every component is normalized to $0$–$1$ and shown in the dashboard payload,
+so the score can always be explained:
+
+$$
+I = 100\left(0.34\,S + 0.24\,A + 0.24\,D + 0.18\,\rho\right)
+$$
+
+- $S$ — speed component, mean tracked velocity capped at 260 px/s
+- $A$ — acceleration component, capped at 520 px/s²
+- $D$ — directional disorder, $1 - \text{coherence}$
+- $\rho$ — density concentration, largest share of people in one grid cell
+
+The score is temporally smoothed so one noisy frame cannot flip the state.
+It is an interpretable engineering heuristic for crowd-motion monitoring,
+presented with its components rather than as a black box.
+
+| State | Score | System action |
+|---|---:|---|
+| 🟢 STABLE | $< 30$ | Monitor |
+| 🟠 ELEVATED | $30$–$54.9$ | Watch closely |
+| 🔴 HIGH | $55$–$74.9$ | Record incident |
+| 🚨 CRITICAL | $\geq 75$ | Record incident |
+
+---
+
+## 🏗 Architecture
 
 ```mermaid
 flowchart LR
-%% ==========================================================
-%% NEURAL GATE v3.1 | MULTI-LAYER BEHAVIORAL ARCHITECTURE
-%% ==========================================================
-
-    %% ================= INPUT LAYER =================
-    subgraph INPUT["Sensor & Perception Layer"]
-    direction TB
-    V[Video Stream]
-    D[YOLOv8 Detection]
-    T[Multi-Object Tracking]
-    V --> D --> T
-    end
-
-    %% ================= METRIC LAYER =================
-    subgraph METRICS["Behavioral Metric Engine"]
-    direction TB
-    VEC[Vector Field Modeling]
-    ACC["Acceleration (dv/dt)"]
-    DEN["Density p(x,y)"]
-    ENT[Spatial Entropy S]
-    VEC --> ACC
-    VEC --> DEN
-    DEN --> ENT
-    end
-
-    %% ================= PANIC INDEX =================
-    subgraph MODEL["Instability Modeling Core"]
-    direction TB
-    PI["Panic Index (P)"]
-    CONF[Confidence Score]
-    TEMP[Temporal Smoothing]
-    PI --> TEMP --> CONF
-    end
-
-    %% ================= STATE MACHINE =================
-    subgraph CONTROL["Deterministic Threat Controller"]
-    direction TB
-    S((STABLE))
-    H([HIGH ALERT])
-    C{{CRITICAL}}
-
-    S -->|P > 0.40| H
-    H -->|P > 0.80| C
-    H -->|Cooldown| S
-    C -.->|System Reset| S
-    end
-
-    %% ================= RESPONSE LAYER =================
-    subgraph RESPONSE["Autonomous Response System"]
-    direction TB
-    ALERT[Active Alerts]
-    LOG[Incident Logging]
-    DVR[(DVR Engine)]
-    RECORD[[Recording Active]]
-    ALERT --> LOG --> DVR --> RECORD
-    end
-
-    %% ================= OBSERVABILITY =================
-    subgraph OBS["System Observability"]
-    direction TB
-    DASH[Command Dashboard]
-    GRAPH[Live Velocity Graph]
-    STATE[Real-Time Status]
-    GRAPH --> DASH
-    STATE --> DASH
-    end
-
-    %% ================= CROSS-LAYER CONNECTIONS =================
-    T --> VEC
-    ACC --> PI
-    ENT --> PI
-    CONF --> S
-    CONF --> H
-    CONF --> C
-
-    S & H & C --> ALERT
-    S & H & C --> STATE
-    RECORD --> DASH
-
-    %% ================= STYLING =================
-    style INPUT fill:#0B1220,stroke:#1F2937,color:#9CA3AF
-    style METRICS fill:#0E1625,stroke:#1F2937,color:#9CA3AF
-    style MODEL fill:#101826,stroke:#1F2937,color:#9CA3AF
-    style CONTROL fill:#0B1220,stroke:#1F2937,color:#9CA3AF
-    style RESPONSE fill:#101826,stroke:#1F2937,color:#9CA3AF
-    style OBS fill:#0E1625,stroke:#1F2937,color:#9CA3AF
-
-    style S fill:#0D1117,stroke:#00F0FF,stroke-width:3px,color:#00F0FF
-    style H fill:#0D1117,stroke:#F59E0B,stroke-width:3px,color:#F59E0B
-    style C fill:#0D1117,stroke:#EF4444,stroke-width:4px,color:#EF4444
-
-    style PI fill:#111827,stroke:#7C3AED,stroke-width:2px,color:#C084FC
-    style RECORD fill:#111827,stroke:#EF4444,stroke-width:3px,color:#EF4444
-    style DASH fill:#111827,stroke:#00F0FF,color:#00F0FF
-```
-</p>
-
-### 📋 State-Action Logic Matrix
-| Current State | Threshold ($P$) | System Action | Dash Indicator | DVR Status |
-| :--- | :--- | :--- | :--- | :--- |
-| *STABLE* | $P < 0.4$ | Standard Monitoring | 🟢 Solid Green | IDLE |
-| *HIGH* | $0.4 \leq P < 0.8$ | Analytics Warning | 🟠 Pulsing Orange | *ARMED* |
-| *CRITICAL* | $P \geq 0.8$ | Autonomous Response | 🔴 Flashing Red | *RECORDING* |
-
-##### 🎥 Autonomous Incident Capture
-When:
-```text
-Threat ≥ 75%
-```
-The system automatically:
-
-- Initiates DVR recording
-- Saves timestamped evidence
-- Logs event metadata
-- Activates visual alert overlays
-
-No operator intervention required.
-
----
-
-# 🧩 Smart Input Engine
-
-## Local Mode
-- Binds automatically to `/dev/video0`
-- Direct webcam feed
-- Ultra-low latency
-
-## Docker Mode
-- MP4 simulation stream
-- Hardware-independent
-- Fully portable deployment
-
----
-
-# 🖥 Dashboard Interface
-
-- Glassmorphic panels  
-- Neon threat indicators  
-- Real-time velocity graph  
-- Live “LIVE” pulse signal  
-- Auto-record alert banner  
-- High-contrast cyber UI  
-
-Designed for command-center deployment.
-
----
-
-# 📦 Project Structure
-```text
-Neural-Gate-v3.1/
-│
-├── app.py # Flask-SocketIO Core Server
-├── engine.py # YOLOv8 Inference & Tracking
-├── metrics.py # Behavioral Calculus Engine
-├── config.py # Thresholds & Hyperparameters
-│
-├── static/
-│ ├── recordings/ # Captured incident footage
-│ └── assets/
-│
-├── templates/
-│ └── dashboard.html # Frontend Interface
-│
-├── Dockerfile
-├── requirements.txt
-└── README.md
+    V[Webcam / demo video] --> Y[YOLOv8 tracking]
+    Y --> T[Trajectories + heatmap]
+    T --> M[Velocity · acceleration<br/>coherence · density]
+    M --> I[Instability score]
+    I --> S{State}
+    S -->|STABLE / ELEVATED| D[Live dashboard]
+    S -->|HIGH / CRITICAL| R[Incident recording]
+    R --> D
+    D --> H[/health endpoint]
 ```
 
+One background stream feeds every connected browser. Ten viewers cost the
+same inference as one viewer.
+
 ---
 
-# 🚀 Deployment
+## 📊 Synthetic Benchmark
 
-## 🔹 Local (Webcam Mode)
+`experiments/benchmark.py` runs 300 deterministic frames per scenario through
+the exact production metric functions (`results/benchmark.csv`):
+
+| Scenario | People | Mean instability | p95 | Mean state |
+|---|---:|---:|---:|---|
+| Calm aligned | 14 | 10.31 | 12.44 | STABLE |
+| Busy aligned | 22 | 25.14 | 29.54 | STABLE |
+| Disordered | 22 | 41.89 | 49.05 | ELEVATED |
+| Dense surge | 30 | 55.64 | 64.76 | HIGH |
+
+Fast but aligned movement stays calm; disorder and density are what push the
+score upward. That separation is the behaviour the metric was designed for.
+
+---
+
+## 🚀 Run It
+
+### Docker (demo video, zero setup)
+
 ```bash
-git clone https://github.com/ahmedxzarai/Neural-Gate-v3.1
-cd Neural-Gate-v3.1
+docker build -t neural-gate:4 .
+docker run --rm -p 5000:5000 neural-gate:4
+```
 
-python -m venv venv
-source venv/bin/activate
-# Windows: .\venv\Scripts\activate
+Open <http://localhost:5000>. The image caches the YOLOv8 nano weights at
+build time, runs as a non-root user, and exposes a Docker healthcheck against
+`/health`.
 
+### Local (webcam)
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
 ```
-```
-Live at: http://localhost:5000
-```
 
-## 🔹 Docker (Simulation Mode)
+### Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `VIDEO_SOURCE` | webcam / demo in Docker | Camera index, file path, or stream URL |
+| `MODEL_PATH` | `yolov8n.pt` | YOLO weights; nano model auto-downloads on first run |
+| `PORT` | `5000` | Dashboard port |
+| `TARGET_FPS` | `15` | Analytics frame rate |
+| `CONFIDENCE` | `0.45` | Person detection confidence |
+| `CORS_ORIGINS` | `*` | SocketIO origins; restrict in production |
+| `RECORDINGS_DIR` | `recordings` | Incident clips destination |
+
+---
+
+## 🧪 Tests
+
 ```bash
-docker build -t neural-gate:3.1 .
-docker run -p 5000:5000 neural-gate:3.1
-```
-```
-Live at: http://localhost:5000
+pip install -r requirements-dev.txt
+pytest -q
+python experiments/benchmark.py
 ```
 
-# 📊 Performance Profile
+14 tests cover flow coherence, density clustering, bounded score components,
+speed monotonicity, empty-scene behaviour, and every threshold boundary.
 
-- Real-time YOLOv8 inference
-- Sub-100ms metric update latency
-- Deterministic state transitions
-- Containerized production architecture
-- Hardware-agnostic execution
+---
 
-# 🔐 Strategic Applications
+## 📁 Project Structure
 
-- Smart city monitoring
-- Stadium & event analytics
-- Airport crowd safety
-- Industrial perimeter intelligence
-- Behavioral anomaly research
+```text
+Neural-Gate-v4/
+├── app.py                  # Flask-SocketIO server, shared stream, /health
+├── config.py               # Environment config + single threshold table
+├── core/
+│   ├── engine.py           # YOLO tracking, trajectories, heatmap
+│   └── metrics.py          # Coherence, density, instability score
+├── templates/index.html    # Live command dashboard
+├── static/demo_video.mp4   # Docker demo stream
+├── experiments/benchmark.py
+├── results/benchmark.csv
+├── tests/test_metrics.py
+├── Dockerfile
+└── requirements.txt        # Pinned, CPU-friendly PyTorch
+```
 
-# 🧪 Roadmap
+---
 
-- Multi-camera distributed inference
-- Edge deployment optimization (Jetson)
-- Cloud aggregation layer
-- Reinforcement-based adaptive thresholds
-- Privacy-preserving anonymization module
+## 🎯 Scope
+
+Neural Gate is a focused real-time crowd-motion analytics system: person
+tracking, collective-motion metrics, a transparent instability score, live
+visualization, and automatic incident capture, deployable locally or in
+Docker with no paid services.
+
+---
+
+## ⚖️ Licensing
+
+Ahmed Zarai's project code in this repository is released under the **MIT
+License** (`LICENSE.txt`).
+
+The YOLOv8 model and Ultralytics library are separate works by Ultralytics,
+offered under **AGPL-3.0** or a commercial **Enterprise License**. In plain
+terms: using Neural Gate as an open-source portfolio/demo project fits the
+AGPL route with its obligations; selling a closed-source commercial product
+built on Ultralytics YOLO requires an Ultralytics Enterprise License or full
+AGPL compliance. Check Ultralytics' current terms before commercial use.
 
 ---
 
 ### 👤 Author
-**AHMED ZARAI**<br>
-*AI Systems & Biometric Intelligence Developer*<br>
-⚡Powered by Neural Gate v3.1 — Anticipating threats through crowd intelligence.
-<br><br><br>
 
-<div align="center">
-<p>Copyright © 2026 AHMED ZARAI. Distributed under the MIT License.</p>
-</div>
+**Ahmed Zarai** — AI Systems & Computer Vision Engineer
+
+*From detection to collective motion: the crowd, read as one moving system.*
