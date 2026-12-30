@@ -1,46 +1,28 @@
-# ===============================
-# Neural Gate v3.1 - .dockerignore
-# ===============================
-
-# Git
 .git
 .gitignore
-
-# Python cache
 __pycache__
-*.pyc
-*.pyo
-*.pyd
-
-# Virtual environments
+*.py[cod]
+.pytest_cache
 venv
-env
 .venv
-
-# Environment files
+env
 .env
 .env.*
-
-# Logs
-*.log
-logs
-
-# Recordings
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+*password*
+*token*
 recordings
-*.wav
-*.mp3
-*.ogg
-
-# SQLite
+*.log
 *.sqlite3
-
-# IDE
+*.pt
+*.pth
+*.onnx
+models
 .vscode
 .idea
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Jupyter
-.ipynb_checkpoints
