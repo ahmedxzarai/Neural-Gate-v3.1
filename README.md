@@ -70,7 +70,7 @@ presented with its components rather than as a black box.
 ## 🏗 Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     V["Webcam or demo video"] --> Y["YOLOv8 tracking"]
     Y --> T["Trajectories and heatmap"]
     T --> M["Velocity, acceleration, coherence, density"]
