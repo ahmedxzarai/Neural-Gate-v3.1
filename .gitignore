@@ -1,82 +1,42 @@
-# ===============================
-# Neural Gate v3.1 - .gitignore
-# ===============================
-
-# -------------------------------
-# Python cache
-# -------------------------------
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-
-# -------------------------------
-# Virtual environments
-# -------------------------------
-venv/
-env/
-.venv/
-
-# -------------------------------
-# Environment variables
-# -------------------------------
+# Secrets and credentials
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+*password*
+*token*
 
-# -------------------------------
-# Flask
-# -------------------------------
-instance/
-*.sqlite3
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+env/
 
-# -------------------------------
-# Logs
-# -------------------------------
-*.log
-logs/
-
-# -------------------------------
-# Recordings (Auto-record HIGH threats)
-# -------------------------------
+# Runtime data and recordings
 recordings/
-*.wav
-*.mp3
-*.ogg
+*.log
+*.sqlite3
+instance/
 
-# -------------------------------
-# ML models (if large)
-# -------------------------------
-*.pkl
-*.joblib
-*.h5
+# Downloaded model weights (fetched by Ultralytics / Docker build)
 *.pt
+*.pth
+*.onnx
+*.engine
+models/
 
-# -------------------------------
-# Jupyter
-# -------------------------------
-.ipynb_checkpoints/
-
-# -------------------------------
-# IDE / Editor
-# -------------------------------
-.vscode/
-.idea/
-
-# -------------------------------
-# OS
-# -------------------------------
-.DS_Store
-Thumbs.db
-
-# -------------------------------
-# Build / cache
-# -------------------------------
+# Build / editors / OS
 build/
 dist/
 *.egg-info/
-
-# -------------------------------
-# Docker
-# -------------------------------
-*.tar
-docker-compose.override.yml
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
