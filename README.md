@@ -61,8 +61,8 @@ presented with its components rather than as a black box.
 | State | Score | System action |
 |---|---:|---|
 | 🟢 STABLE | $< 30$ | Monitor |
-| 🟠 ELEVATED | $30$–$54.9$ | Watch closely |
-| 🔴 HIGH | $55$–$74.9$ | Record incident |
+| 🟠 ELEVATED | $30\text{--}54.9$ | Watch closely |
+| 🔴 HIGH | $55\text{--}74.9$ | Record incident |
 | 🚨 CRITICAL | $\geq 75$ | Record incident |
 
 ---
@@ -71,15 +71,15 @@ presented with its components rather than as a black box.
 
 ```mermaid
 flowchart LR
-    V[Webcam / demo video] --> Y[YOLOv8 tracking]
-    Y --> T[Trajectories + heatmap]
-    T --> M[Velocity · acceleration<br/>coherence · density]
-    M --> I[Instability score]
-    I --> S{State}
-    S -->|STABLE / ELEVATED| D[Live dashboard]
-    S -->|HIGH / CRITICAL| R[Incident recording]
+    V["Webcam or demo video"] --> Y["YOLOv8 tracking"]
+    Y --> T["Trajectories and heatmap"]
+    T --> M["Velocity, acceleration, coherence, density"]
+    M --> I["Instability score"]
+    I --> S{"State"}
+    S -->|"STABLE or ELEVATED"| D["Live dashboard"]
+    S -->|"HIGH or CRITICAL"| R["Incident recording"]
     R --> D
-    D --> H[/health endpoint]
+    D --> H["Health endpoint"]
 ```
 
 One background stream feeds every connected browser. Ten viewers cost the
